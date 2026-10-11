@@ -96,6 +96,35 @@ class TestReadmeStats:
             f"Run `make readme-stats`."
         )
 
+    def test_the_stats_block_says_how_many_make_test_runs(self) -> None:
+        """ "839, all passing" counted tests `make test` deselects; the row now says both."""
+        import subprocess
+
+        sys.path.insert(0, str(REPO))
+        from scripts.readme_stats import MAKE_TEST_MARKERS
+
+        makefile = (REPO / "Makefile").read_text(encoding="utf-8")
+        assert f'-m "{MAKE_TEST_MARKERS}"' in makefile.split("\ntest:", 1)[1].split("\n\n")[0]
+        block = STATS_BLOCK.search(readme())
+        assert block is not None
+        row = re.search(r"\|\s*Tests\s*\|([^|]+)\|", block.group(1))
+        assert row is not None and "all passing" not in row.group(1)
+        found = re.search(
+            r"(\d+) collected; `make test` runs (\d+) and deselects (\d+)", row.group(1)
+        )
+        assert found is not None, row.group(1)
+        total, ran, dropped = map(int, found.groups())
+        proc = subprocess.run(
+            [sys.executable, "-m", "pytest", "--collect-only", "-q", "-m", MAKE_TEST_MARKERS],
+            cwd=REPO,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        match = re.search(r"(\d+)/(\d+) tests collected", proc.stdout)
+        assert match is not None, proc.stdout[-500:]
+        assert (ran, total) == tuple(map(int, match.groups())) and dropped == total - ran
+
 
 class TestPairedMetricsInTheReadme:
     """Two figures that mislead alone are only allowed together, enforced here.
@@ -212,6 +241,15 @@ class TestGeneratedStatusAndSpend:
         from scripts.readme_stats import render_status
 
         assert self._block(readme(), "STATUS") == render_status(), "run `make readme-stats`"
+
+    def test_the_status_is_one_short_line_and_the_detail_lives_in_serving(self) -> None:
+        import json
+
+        status = json.loads((REPO / "docs" / "status.json").read_text(encoding="utf-8"))
+        assert "\n" not in status["state"] and len(status["state"]) <= 80, status["state"]
+        serving = readme().split("\n## Serving\n", 1)[1].split("\n## ", 1)[0]
+        for detail in ("D-038", "smoke-live", "D-049", "not been re-gated"):
+            assert detail in serving, f"Serving lost {detail!r}"
 
     def test_every_spend_block_is_the_rendered_one(self) -> None:
         sys.path.insert(0, str(REPO))

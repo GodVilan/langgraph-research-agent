@@ -40,6 +40,34 @@ def test_count() -> int:
     return int(match.group(1))
 
 
+# What `make test` selects (Makefile: test). The README once said "N, all passing" with N the
+# collected count — but `make test` deselects the live-service tests, so it never ran them.
+MAKE_TEST_MARKERS = "not network and not integration"
+
+
+def make_test_count() -> int:
+    """How many of the collected tests `make test` runs."""
+    proc = subprocess.run(
+        [
+            str(REPO / ".venv/bin/python"),
+            "-m",
+            "pytest",
+            "--collect-only",
+            "-q",
+            "-m",
+            MAKE_TEST_MARKERS,
+        ],
+        cwd=REPO,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    match = re.search(r"(\d+)/\d+ tests collected", proc.stdout)
+    if not match:
+        raise RuntimeError(f"could not parse pytest collection output:\n{proc.stdout[-800:]}")
+    return int(match.group(1))
+
+
 def source_stats() -> tuple[int, int]:
     """(files, lines) of first-party Python under src/."""
     files = sorted(p for p in (REPO / "src").rglob("*.py") if "__pycache__" not in p.parts)
@@ -75,6 +103,11 @@ def index_stats() -> dict[str, object]:
 
 def render() -> str:
     tests = test_count()
+    selected = make_test_count()
+    tests_cell = (
+        f"{tests} collected; `make test` runs {selected} and deselects {tests - selected} "
+        f"marked `integration` or `network` (they need a live Langfuse or Gemini)"
+    )
     files, lines = source_stats()
     corpus = corpus_stats()
     index = index_stats()
@@ -95,7 +128,7 @@ def render() -> str:
 
 | | | Regenerate with |
 |---|---|---|
-| Tests | {tests}, all passing | `make test` |
+| Tests | {tests_cell} | `make test` |
 | First-party Python | {files} files, {lines:,} lines under `src/` | `make readme-stats` |
 | Papers | {corpus["papers"]} (arXiv cs.LG, all published 2026-05-28) | `make corpus-info` |
 | Chunks | {corpus["chunks"]:,} at chunk size 512 | `make corpus-info` |
@@ -458,7 +491,7 @@ def render_status() -> str:
     start, end = BLOCKS["STATUS"]
     return (
         f"{start}\n<!-- Rendered from docs/status.json by `make readme-stats`. -->\n"
-        f"**Status: Phase {status['phase']} of {status['of']} — {status['state']}.** {live}\n"
+        f"**{status['state']}.** {live}\n"
         f"{end}"
     )
 

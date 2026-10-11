@@ -131,3 +131,66 @@ class TestSmokeLiveChecksTheLandingPage:
         self.fake(monkeypatch, "<html>What is LoRA?</html>", EXAMPLE_QUESTION)
         with pytest.raises(smoke.SmokeFailureError, match="landing-example"):
             smoke.check_landing("https://example.invalid")
+
+
+class TestTheAnswerRendering:
+    """**bold** and line breaks are rendered as DOM nodes and nothing is parsed as HTML. Runs the
+    page's own `el` and `renderAnswer` under Node against a recording fake DOM: what a browser
+    would build, with no browser."""
+
+    FAKE_DOM = """
+const document = {
+  createElement: (tag) => ({tag, children: [], textContent: "", className: "",
+                            append(...n) { this.children.push(...n); }}),
+  createTextNode: (text) => ({text}),
+};
+const show = (n) => n.text !== undefined ? ["text", n.text]
+  : n.tag === "br" ? ["br"] : [n.tag, n.textContent, ...n.children.map(show)];
+"""
+
+    def run(self, answer: str) -> list[object]:
+        import json
+        import shutil
+        import subprocess
+
+        node = shutil.which("node")
+        # Not a skip: CI's runners ship Node, and a check that skips when it cannot run is one
+        # that disappears exactly when something is wrong (D-023).
+        assert node, "this test needs Node to run the page's own JavaScript"
+        html = page()[0]
+        functions = re.findall(r"^function (?:el|renderAnswer)\(.*?^\}$", html, re.M | re.S)
+        assert len(functions) == 2, "el and renderAnswer must both be top-level functions"
+        script = (
+            self.FAKE_DOM
+            + "\n".join(functions)
+            + f"\nconsole.log(JSON.stringify(show(renderAnswer({json.dumps(answer)}))));"
+        )
+        out = subprocess.run([node, "-e", script], capture_output=True, text=True, check=True)
+        tree = json.loads(out.stdout)
+        assert tree[:2] == ["div", ""]
+        return tree[2:]  # type: ignore[no-any-return]
+
+    def test_bold_becomes_strong_and_the_citation_stays_text(self) -> None:
+        assert self.run("LPA reaches **21.92%** [2605.29525_0010].") == [
+            ["text", "LPA reaches "],
+            ["strong", "21.92%"],
+            ["text", " [2605.29525_0010]."],
+        ]
+
+    def test_line_breaks_become_br(self) -> None:
+        assert self.run("first\nsecond") == [["text", "first"], ["br"], ["text", "second"]]
+
+    def test_markup_in_an_answer_is_text_never_html(self) -> None:
+        assert self.run('<img src=x onerror="alert(1)"> **<b>x</b>**') == [
+            ["text", '<img src=x onerror="alert(1)"> '],
+            ["strong", "<b>x</b>"],
+        ]
+
+    def test_an_unpaired_marker_stays_literal(self) -> None:
+        assert self.run("about **21.92% here") == [["text", "about **21.92% here"]]
+
+    def test_the_page_says_what_it_is_good_for(self) -> None:
+        html = page()[0]
+        assert "<title>Scholium</title>" in html and "<h1>Scholium</h1>" in html
+        assert "specific factual questions about a paper in the corpus" in html
+        assert "not for surveys, recommendations, or anything outside that day's papers" in html

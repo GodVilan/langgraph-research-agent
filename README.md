@@ -15,7 +15,7 @@ A grounded question-answering agent over 150 arXiv ML papers, rebuilt on LangGra
 
 <!-- STATUS:START -->
 <!-- Rendered from docs/status.json by `make readme-stats`. -->
-**Status: Phase 5 of 5 — deployed on Hugging Face Spaces, verified by `make smoke-live`, load-checked from one client machine, and the deployed commit's pinned run passes the regression gate (DECISIONS D-049, D-052) — Phase 5 closed, post-mortem accepted (docs/POSTMORTEM.md).** **Live: <https://godvillain-scholium.hf.space>** [![CI](https://github.com/GodVilan/langgraph-research-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/GodVilan/langgraph-research-agent/actions/workflows/ci.yml?query=branch%3Amain)
+**v3.0 shipped 2026-09-24; post-mortem accepted.** **Live: <https://godvillain-scholium.hf.space>** [![CI](https://github.com/GodVilan/langgraph-research-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/GodVilan/langgraph-research-agent/actions/workflows/ci.yml?query=branch%3Amain)
 <!-- STATUS:END -->
 
 Working name in the code, packages and metrics: `arxiv-agent`. A rebuild of
@@ -23,9 +23,7 @@ Working name in the code, packages and metrics: `arxiv-agent`. A rebuild of
 keeps its retrieval unchanged and replaces orchestration, guardrails, observability, evaluation
 and serving ([docs/AUDIT.md](docs/AUDIT.md) is the audit that opened the project).
 
-Hosted on Hugging Face Spaces under PRO — Docker Spaces now need a paid plan
-([DECISIONS D-038](docs/DECISIONS.md)). The Space sleeps when idle; the first request after a
-sleep waits for the container and the 1.3 GB embedding model (see [Serving](#serving)). Phase 4's measurements — the frozen 69-item set, the
+Phase 4's measurements — the frozen 69-item set, the
 v2.1 re-run, the three-draw spread and the regression gate — are in [docs/PHASE4.md](docs/PHASE4.md).
 See [Known limitations](#known-limitations) before trusting an answer.
 
@@ -180,7 +178,7 @@ Threads resume by id:
 
 | | | Regenerate with |
 |---|---|---|
-| Tests | 839, all passing | `make test` |
+| Tests | 846 collected; `make test` runs 839 and deselects 7 marked `integration` or `network` (they need a live Langfuse or Gemini) | `make test` |
 | First-party Python | 45 files, 6,632 lines under `src/` | `make readme-stats` |
 | Papers | 150 (arXiv cs.LG, all published 2026-05-28) | `make corpus-info` |
 | Chunks | 5,401 at chunk size 512 | `make corpus-info` |
@@ -190,7 +188,7 @@ Threads resume by id:
 | Sparse | Okapi BM25 over lowercased whitespace tokens | — |
 | Committed corpus | `chunks_512.json` 16 MiB, `metadata.json` 268 KiB | `make verify-corpus` |
 
-*Measured 2026-10-04.*
+*Measured 2026-10-11.*
 <!-- STATS:END -->
 
 The source PDFs are not carried in this repo; the chunk file has the text. The corpus
@@ -202,7 +200,19 @@ v2.1 lacked when its corpus was swapped (see [AUDIT §5](docs/AUDIT.md)).
 ## Serving
 
 **Live: <https://godvillain-scholium.hf.space>** — Hugging Face Spaces, CPU Basic, one
-container ([D-038](docs/DECISIONS.md)). The example below is the one `make smoke-live` runs,
+container, hosted under PRO because Docker Spaces now need a paid plan
+([D-038](docs/DECISIONS.md)). The Space sleeps when idle; the first request after a sleep waits
+for the container and the 1.3 GB embedding model.
+
+How the deployment was verified: `make smoke-live` against every deploy, `make verify-deploy`
+mapping each `deploy-*` tag to the Space commit it serves ([D-055](docs/DECISIONS.md)), a load
+check from one client machine ([D-052](docs/DECISIONS.md)), and a pinned run of the load-checked
+build — git `d6b0369`, Space `caefad03` — that passes the regression gate
+([D-049](docs/DECISIONS.md)). Later commits, including the one deployed now, run the same
+package set ([D-064](docs/DECISIONS.md)) and have not been re-gated. Phase 5 is closed and the
+post-mortem accepted ([docs/POSTMORTEM.md](docs/POSTMORTEM.md)).
+
+The example below is the one `make smoke-live` runs,
 extracted from this file, against the deployed Space:
 
 <!-- CURL:START -->

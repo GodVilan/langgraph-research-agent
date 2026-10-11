@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>arXiv Agent v3</title>
+<title>Scholium</title>
 <style>
 :root { --fg: #1a1a1a; --muted: #5a5a5a; --bg: #ffffff; --line: #d8d8d8; --warn: #8a4b00; --err: #a01818; --box: #f6f6f4; }
 @media (prefers-color-scheme: dark) {
@@ -34,8 +34,9 @@ ol { padding-left: 1.4rem; margin: 0; }
 </head>
 <body>
 <main>
-  <h1>arXiv Agent v3</h1>
+  <h1>Scholium</h1>
   <p class="about">It answers from a fixed corpus: 150 arXiv cs.LG papers published on one day (2026-05-28). It does not search the web.</p>
+  <p class="about">It works well for specific factual questions about a paper in the corpus, such as a number a paper reports on a dataset; not for surveys, recommendations, or anything outside that day's papers.</p>
   <p class="about">It refuses often, including questions the corpus can answer — see <a href="https://github.com/GodVilan/langgraph-research-agent#known-limitations">Known limitations</a>.</p>
   <p class="about">Code, measurements and what went wrong: <a href="https://github.com/GodVilan/langgraph-research-agent">the repository</a> and its <a href="https://github.com/GodVilan/langgraph-research-agent/blob/main/docs/POSTMORTEM.md">post-mortem</a>.</p>
 
@@ -69,6 +70,24 @@ function el(tag, text, cls) {
   return node;
 }
 
+// The answer's **bold** and line breaks, and nothing else, built as DOM nodes: the text is never
+// parsed as HTML, so a tag in an answer shows as text. An unpaired ** stays literal; citations
+// such as [2605.29525_0010] are plain text and stay as they are.
+function renderAnswer(text) {
+  const answerEl = el("div", undefined, "answer");
+  text.split("\n").forEach((line, i) => {
+    if (i > 0) answerEl.append(document.createElement("br"));
+    let last = 0;
+    for (const m of line.matchAll(/\*\*(.+?)\*\*/g)) {
+      if (m.index > last) answerEl.append(document.createTextNode(line.slice(last, m.index)));
+      answerEl.append(el("strong", m[1]));
+      last = m.index + m[0].length;
+    }
+    if (last < line.length) answerEl.append(document.createTextNode(line.slice(last)));
+  });
+  return answerEl;
+}
+
 function explainError(status, body) {
   const code = body && body.error;
   if (status === 429 && code === "daily_cost_ceiling")
@@ -91,7 +110,7 @@ function render(body) {
   if (body.guardrail_blocked) {
     result.append(el("p", "Refused before answering.", "note"));
   }
-  result.append(el("div", body.answer || "(no answer)", "answer"));
+  result.append(renderAnswer(body.answer || "(no answer)"));
   if (body.truncated) {
     result.append(el("p", "This answer was cut short: " + (body.truncation_reason || "a budget limit was reached") + ".", "note"));
   }

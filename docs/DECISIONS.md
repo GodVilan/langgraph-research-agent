@@ -3182,3 +3182,22 @@ that moved between `2b9570c4` (traced correctly) and `71668787`, or Python 3.13.
 Which one is still not identified (BACKLOG); one failure and one pass per set is the whole
 sample.
 
+
+**D-061 note, 2026-10-04 — the landing page says what it is and what it is for.** Title and heading
+are now "Scholium"; one line under the intro says it works for specific factual questions about a
+paper in the corpus and not for surveys, recommendations or anything outside that day's papers.
+The answer's `**bold**` and line breaks render, built as DOM nodes by `renderAnswer` — the text
+is never parsed as HTML, so a tag in an answer shows as text, an unpaired `**` stays literal and
+citations are untouched. The CSP is still computed from the page's own inline script and style;
+`tests/test_landing.py` runs the page's `el` and `renderAnswer` under Node against a recording
+fake DOM (bold, line breaks, markup as text, unpaired marker), and 3 of 3 mutants were killed —
+no bold parsing, the answer set through `innerHTML`, line breaks dropped. The deployed diff is
+`src/api/static/index.html` alone.
+
+**README test count, 2026-10-04 — a figure that claimed more than it measured.** The stats row read
+"839, all passing": 839 was the collected count, but `make test` deselects the 7 tests marked
+`integration` or `network`, so it ran 832, and nothing that rendered the row had run the other 7.
+Both figures were correct; the row's wording claimed what neither measured. It now renders both —
+collected, and what `make test` runs and deselects — from two `pytest --collect-only` calls, and
+`tests/test_docs.py` fails if the row's counts disagree with collection or say "all passing"
+(the C-1 class, POSTMORTEM §7.3).

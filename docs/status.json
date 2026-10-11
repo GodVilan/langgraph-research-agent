@@ -1,8 +1,8 @@
 {
-  "_comment": "The one hand-edited source for the project status. `make readme-stats` renders README's STATUS block from it; tests/test_docs.py fails if the README disagrees. Edit here, never in the README.",
+  "_comment": "The one hand-edited source for the project status. `make readme-stats` renders README's STATUS block from it; tests/test_docs.py fails if the README disagrees. Edit here, never in the README. Keep `state` to one line; the detail lives in README's Serving section and in DECISIONS.",
   "phase": 5,
   "of": 5,
-  "state": "deployed on Hugging Face Spaces, verified by `make smoke-live`, load-checked from one client machine, and the deployed commit's pinned run passes the regression gate (DECISIONS D-049, D-052) \u2014 Phase 5 closed, post-mortem accepted (docs/POSTMORTEM.md)",
+  "state": "v3.0 shipped 2026-09-24; post-mortem accepted",
   "live_url": "https://godvillain-scholium.hf.space",
   "closed_phases": [
     0,
