@@ -3201,3 +3201,12 @@ Both figures were correct; the row's wording claimed what neither measured. It n
 collected, and what `make test` runs and deselects — from two `pytest --collect-only` calls, and
 `tests/test_docs.py` fails if the row's counts disagree with collection or say "all passing"
 (the C-1 class, POSTMORTEM §7.3).
+
+**D-061 note, 2026-10-11 — deployed: tag `deploy-2026-10-11` = git `28786f6` = Space `fbc1458a`**
+(boot `c01a83de`; deploy log `allow_dirty: false`). The tag resolved to `28786f6` = HEAD locally
+and on origin before the deploy. `make verify-deploy REV=deploy-2026-10-11`: **64 identical, 0
+mismatched**; the deployed change is `src/api/static/index.html` alone (the "Scholium" title, the
+what-it's-for line, `renderAnswer`). `make smoke-live`: every check passed, trace-complete
+included (32 observations, root `query`). `make landing-shot` retook `docs/img/landing.png` in
+light mode on Space `fbc1458a` (2026-10-11 03:21 UTC, first draw cited `2605.29525`, the bold
+figure rendered); the README caption is rendered from its record.

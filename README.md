@@ -8,7 +8,7 @@ A grounded question-answering agent over 150 arXiv ML papers, rebuilt on LangGra
 
 [![The live landing page answering the README's example question, with the cited source listed](docs/img/landing.png)](https://godvillain-scholium.hf.space/)
 
-*The live page at <https://godvillain-scholium.hf.space/> answering the README's example question, citing `2605.29525` — captured 2026-10-04 02:58 UTC from Space `d96cd36e` with headless Chrome at 1100 px wide (`make landing-shot`). The answer is generated per request, so another draw may word it differently.*
+*The live page at <https://godvillain-scholium.hf.space/> answering the README's example question, citing `2605.29525` — captured 2026-10-11 03:21 UTC from Space `fbc1458a` with headless Chrome at 1100 px wide (`make landing-shot`). The answer is generated per request, so another draw may word it differently.*
 
 **Worth a look:** [Evaluation](docs/PHASE4.md) · [Where the rebuild is worse](docs/POSTMORTEM.md#4-v21-versus-v3--the-numbers-including-where-v3-is-worse) · [The spend finding](#cost) · [Post-mortem](docs/POSTMORTEM.md)
 <!-- HEADER:END -->
