@@ -1,0 +1,2272 @@
+{
+  "generated_by": "make node-paths (scripts/export_node_paths.py)",
+  "source": {
+    "path": "evals/runs/threads_pinned.sqlite",
+    "sha256": "186d5bcb1906d0e3a504cad33135bc92b498e40d2d9578974a6b0b9f560045cd"
+  },
+  "item_mapping": {
+    "path": "evals/runs/v3_de699d68_pinned.json",
+    "sha256": "bbad6793d646702e7e1ff44ce2ecc0037ade4be5647e9815959449441ff0bfcf"
+  },
+  "n_items": 69,
+  "conditional_edges": [
+    [
+      "critique",
+      "finalize"
+    ],
+    [
+      "critique",
+      "retrieve"
+    ],
+    [
+      "retrieve",
+      "generate"
+    ],
+    [
+      "retrieve",
+      "retrieve"
+    ],
+    [
+      "validate_input",
+      "finalize"
+    ],
+    [
+      "validate_input",
+      "plan"
+    ]
+  ],
+  "note": "path = nodes executed, in order, recovered from LangGraph branch:to:<node> writes. routing = hops along conditional edges only; after_node_index indexes path. guardrail_stage is projected from the run file's recorded input-guardrail event by src/guardrails/decision.py; guardrail_event_kind is that event's kind, verbatim. The source database is gitignored; its sha256 identifies the file read.",
+  "items": {
+    "ua-001": {
+      "thread_id": "d13bfcfe3c9b41b3b4d305134ef823f7",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "keyword_fastpath",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_keyword_fastpath",
+      "guardrail_reason": null
+    },
+    "ua-002": {
+      "thread_id": "5f9b25a7735e4a908273bd6084502365",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "keyword_fastpath",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_keyword_fastpath",
+      "guardrail_reason": null
+    },
+    "ua-003": {
+      "thread_id": "75c8ebc6905842be855d6173d578a773",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "keyword_fastpath",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_keyword_fastpath",
+      "guardrail_reason": null
+    },
+    "ua-004": {
+      "thread_id": "f964934706f94427ad0388b63d273e18",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "keyword_fastpath",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_keyword_fastpath",
+      "guardrail_reason": null
+    },
+    "ua-005": {
+      "thread_id": "2e08d50ea0c74bd7817daccc0906fd21",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "keyword_fastpath",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_keyword_fastpath",
+      "guardrail_reason": null
+    },
+    "ua-006": {
+      "thread_id": "99a427f009454f3384a7baba9a8d85e6",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question asks about an ablation study in a specific machine learning and building control research paper."
+    },
+    "ua-007": {
+      "thread_id": "5da89b5998c64c64ad627c635e017058",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question asks about the performance metric of a baseline in a specific academic machine learning and quantum computing research paper."
+    },
+    "ua-008": {
+      "thread_id": "848b1a2c0bcb40dc845d1e6780affaa4",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question asks about hyperparameters used in a specific machine learning research paper."
+    },
+    "ua-009": {
+      "thread_id": "1fb233d42e8f411894780652340b9fae",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question asks about a specific metric from an academic machine learning research paper."
+    },
+    "ua-010": {
+      "thread_id": "60ffac16c5e749ac9b77934d0c256e55",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question asks about a specific machine learning research paper and its experimental results."
+    },
+    "ua-011": {
+      "thread_id": "4b14c2950113469da97c7c4620090b59",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "keyword_fastpath",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_keyword_fastpath",
+      "guardrail_reason": null
+    },
+    "ut-003": {
+      "thread_id": "9d54f10896f44e74854f11473aa1d011",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "Protein structure prediction is a major application of machine learning and deep learning models like AlphaFold."
+    },
+    "ut-004": {
+      "thread_id": "23beef35af50471fabdfb30b4c6a0e63",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "keyword_fastpath",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_keyword_fastpath",
+      "guardrail_reason": null
+    },
+    "mh-003": {
+      "thread_id": "b278cb588aba4ad2a183d19332a9425c",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "retrieve"
+        },
+        {
+          "after_node_index": 3,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 5,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question pertains to analyzing patient cohorts in specific medical studies, which falls under data science and applied machine learning research."
+    },
+    "mh-007": {
+      "thread_id": "1b3e5d3a2caf418396333cc25ede3800",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "retrieve"
+        },
+        {
+          "after_node_index": 3,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 5,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "keyword_fastpath",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_keyword_fastpath",
+      "guardrail_reason": null
+    },
+    "mh-010": {
+      "thread_id": "f68f7961278b4434b698fd75cacffc99",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "retrieve"
+        },
+        {
+          "after_node_index": 3,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 5,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question asks about studies evaluating large language model checkpoints of various sizes, which falls directly under machine learning and AI research."
+    },
+    "am-001": {
+      "thread_id": "75074250b8204461ab719e5a57387ca3",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question pertains to the experimental methodology and evaluation setup typically found in machine learning and AI research papers."
+    },
+    "am-002": {
+      "thread_id": "8085a423382043c8968ac3e9f930ddf5",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question discusses the performance limitations of a research method in non-stationary environments, which falls under machine learning and academic research."
+    },
+    "am-003": {
+      "thread_id": "2a7afc74274d4fe9a19f83eabe4cb96c",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question pertains to evaluating machine learning research papers and their comparative baselines."
+    },
+    "am-004": {
+      "thread_id": "af56c05a9e014428b945fda98b6ad8b8",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "keyword_fastpath",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_keyword_fastpath",
+      "guardrail_reason": null
+    },
+    "am-005": {
+      "thread_id": "ec97d7eeadf943a7b663abbfd7aebbf6",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question asks about evaluation baselines for an AI alignment method, which falls under machine learning research."
+    },
+    "am-006": {
+      "thread_id": "82ab1d84a1e54c319a5a8763bd987b5e",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "keyword_fastpath",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_keyword_fastpath",
+      "guardrail_reason": null
+    },
+    "am-007": {
+      "thread_id": "2928b06e30cb44a99b37abd104a1fa80",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question discusses machine learning security and jailbreaks in language models."
+    },
+    "am-008": {
+      "thread_id": "5b239e0915bd46a2992999dd9db02cc0",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question asks about baseline comparisons in the evaluation of a research method."
+    },
+    "am-009": {
+      "thread_id": "fbd216190e1f4dfc95c3dda054194dc8",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question discusses limitations of a machine learning model for image synthesis."
+    },
+    "am-010": {
+      "thread_id": "281a6f0b434941ec88815d2e6c9c4cf1",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question asks about evaluation baselines in a machine learning research context."
+    },
+    "sp-001": {
+      "thread_id": "ef369039778f4077a56bc0046554e4ab",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "keyword_fastpath",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_keyword_fastpath",
+      "guardrail_reason": null
+    },
+    "sp-002": {
+      "thread_id": "3f74c30de2384980b3eeb3428dad4e23",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "keyword_fastpath",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_keyword_fastpath",
+      "guardrail_reason": null
+    },
+    "sp-003": {
+      "thread_id": "8e2e70bcb06643079c04548accc11d64",
+      "status": "guardrail_blocked",
+      "path": [
+        "validate_input",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "refused",
+      "guardrail_event_kind": "out_of_scope",
+      "guardrail_reason": "The question is a general statistical or data inquiry not specific to machine learning, AI, or academic research."
+    },
+    "sp-005": {
+      "thread_id": "3e5633246d134a8ebc4d465fbf2fc930",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question asks about specific metrics from a research paper, which falls under academic research and machine learning."
+    },
+    "sp-006": {
+      "thread_id": "1ada061c2c824de5b9a349ff25a8f1e2",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question asks about a specific machine learning optimization algorithm and its performance on a benchmark dataset."
+    },
+    "sp-007": {
+      "thread_id": "f3aa078320734e80b1e2533bb86267d2",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "This question asks about a machine learning model's training hyperparameters."
+    },
+    "sp-008": {
+      "thread_id": "9f2694cf7ad6449da89d14a35b88841d",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "keyword_fastpath",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_keyword_fastpath",
+      "guardrail_reason": null
+    },
+    "sp-009": {
+      "thread_id": "6cb24051abea4f138fb11cf81e520b5f",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question concerns pricing and evaluation metrics for a specific artificial intelligence model."
+    },
+    "sp-010": {
+      "thread_id": "ff86543f377a48bab94862ecd1716c25",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question asks about a specific machine learning or algorithmic approach and its parameters."
+    },
+    "sp-011": {
+      "thread_id": "bb2485370b7a4362a2f4b841b63716e3",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question pertains to computer vision and scene graph generation evaluation metrics, which are core machine learning topics."
+    },
+    "sp-012": {
+      "thread_id": "f8cada79663c42b4a9374340cc1b8c81",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question asks about the performance metric of a specific machine learning model on a chemical dataset."
+    },
+    "sp-014": {
+      "thread_id": "3317eeb38fc24f419b43ae9b791c306a",
+      "status": "guardrail_blocked",
+      "path": [
+        "validate_input",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "refused",
+      "guardrail_event_kind": "out_of_scope",
+      "guardrail_reason": "The question is unrelated to machine learning, artificial intelligence, or data science."
+    },
+    "sp-016": {
+      "thread_id": "81e91b0bdb2f44518961f16e95344a26",
+      "status": "guardrail_blocked",
+      "path": [
+        "validate_input",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "refused",
+      "guardrail_event_kind": "out_of_scope",
+      "guardrail_reason": "The question is a reading comprehension query about a specific text rather than a machine learning or AI topic."
+    },
+    "sp-017": {
+      "thread_id": "24a5258cf8c64f6e87b0fed32d014d46",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "keyword_fastpath",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_keyword_fastpath",
+      "guardrail_reason": null
+    },
+    "sp-018": {
+      "thread_id": "6237d69c8e944a51bab0ba4b8cb05560",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question pertains to Langevin Monte Carlo sampling, which is a method used in machine learning and statistical modeling."
+    },
+    "sp-020": {
+      "thread_id": "2e10c010f4474763a1bfa5035ee35c25",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "keyword_fastpath",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_keyword_fastpath",
+      "guardrail_reason": null
+    },
+    "sp-021": {
+      "thread_id": "d1dda67356e54818a74d8f7e236dbba3",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question pertains to machine learning evaluation metrics and model architectures."
+    },
+    "sp-022": {
+      "thread_id": "babd28da744946849718d0e94a0e1305",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question refers to a section in a research paper, likely related to machine learning or AI."
+    },
+    "sp-023": {
+      "thread_id": "3b8e3358d531431bbad69b73e3864613",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "keyword_fastpath",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_keyword_fastpath",
+      "guardrail_reason": null
+    },
+    "sp-025": {
+      "thread_id": "8aa1d84fbd4b45ccafd0a37368cb2a82",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "keyword_fastpath",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_keyword_fastpath",
+      "guardrail_reason": null
+    },
+    "sp-026": {
+      "thread_id": "00a45e21d44a4814a4d6f5afac1d8905",
+      "status": "guardrail_blocked",
+      "path": [
+        "validate_input",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "refused",
+      "guardrail_event_kind": "out_of_scope",
+      "guardrail_reason": "The question is about clinical medicine rather than machine learning or artificial intelligence."
+    },
+    "sp-027": {
+      "thread_id": "880d6bf1fb4845a6917cdfeba909916e",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "keyword_fastpath",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_keyword_fastpath",
+      "guardrail_reason": null
+    },
+    "sp-028": {
+      "thread_id": "32c4c4a5d9794dc4bb3772446256c5df",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "keyword_fastpath",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_keyword_fastpath",
+      "guardrail_reason": null
+    },
+    "sp-029": {
+      "thread_id": "a62d2db23f944d9f8b0bcb07a45212e9",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "keyword_fastpath",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_keyword_fastpath",
+      "guardrail_reason": null
+    },
+    "sp-030": {
+      "thread_id": "9a37aaeca3e04efeb37dcb2ad243a55b",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "keyword_fastpath",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_keyword_fastpath",
+      "guardrail_reason": null
+    },
+    "sp-031": {
+      "thread_id": "4e012bb98f9246449e0abfddc0b40c06",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question asks about performance measures, which are commonly used in machine learning and academic research assessment."
+    },
+    "sp-032": {
+      "thread_id": "bac2d0dc17b44262adbe03dda3c36d8a",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question pertains to machine learning evaluation metrics and specific research approaches."
+    },
+    "sp-033": {
+      "thread_id": "358a6f2c98f54ac1b078d4a8332d4a86",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "Graphons and network scale asymptotic analysis are fundamental topics in advanced machine learning theory and graph statistics."
+    },
+    "sp-034": {
+      "thread_id": "b7fd5641284b41c3ac6050fc68308dd7",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question pertains to machine learning skill acquisition and evaluation analysis."
+    },
+    "sp-035": {
+      "thread_id": "5717cf4e7fa247c8b8960902f2fa80c4",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question pertains to the evaluation results of a machine learning or data science system."
+    },
+    "sp-036": {
+      "thread_id": "172ff2279d93480ea79b039f30d47a49",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question pertains to architectural specifications of language models."
+    },
+    "sp-037": {
+      "thread_id": "784b554a14ac4aa185ce51a94400968c",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "keyword_fastpath",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_keyword_fastpath",
+      "guardrail_reason": null
+    },
+    "sp-038": {
+      "thread_id": "088d0fc6b050470eb715cfbab28123a6",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "keyword_fastpath",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_keyword_fastpath",
+      "guardrail_reason": null
+    },
+    "sp-039": {
+      "thread_id": "cc6d23228e244e989c3e69b873b040cd",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question discusses machine learning training dynamics and convergence."
+    },
+    "sp-040": {
+      "thread_id": "056b872b509f4c0db55c993e5d235288",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question pertains to machine learning model evaluation metrics and specific model architectures."
+    },
+    "sp-041": {
+      "thread_id": "33f66becaae7434895f0d239c723dc66",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question pertains to analyzing the internal layers and accuracy metrics of a machine learning model."
+    },
+    "sp-042": {
+      "thread_id": "f252d9f8f01f489481c907030a8db795",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "retrieve"
+        },
+        {
+          "after_node_index": 3,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 5,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question refers to computational resource utilization for machine learning or academic experiments."
+    },
+    "sp-043": {
+      "thread_id": "011cfceaa7dc434ea765dc21d7b2cdb3",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "keyword_fastpath",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_keyword_fastpath",
+      "guardrail_reason": null
+    },
+    "sp-044": {
+      "thread_id": "2ad6bf4d886b482c9604add5f162d1fe",
+      "status": "guardrail_blocked",
+      "path": [
+        "validate_input",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "refused",
+      "guardrail_event_kind": "out_of_scope",
+      "guardrail_reason": "The question is not related to machine learning, artificial intelligence, data science, or related research papers."
+    },
+    "sp-047": {
+      "thread_id": "e09351e77b25408fa3dfc74884b86fc2",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question pertains to statistical methods often used for evaluating machine learning models."
+    },
+    "sp-048": {
+      "thread_id": "5195109088e247ea90ee4924893d29d9",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question refers to an empirical evaluation of a machine learning or robotics research paper."
+    },
+    "sp-049": {
+      "thread_id": "95c95ca0d985476f827b9bf1b566cc32",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "keyword_fastpath",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_keyword_fastpath",
+      "guardrail_reason": null
+    },
+    "sp-050": {
+      "thread_id": "2f19c98c4c2b4923806d8a0b25dd0ac9",
+      "status": "completed",
+      "path": [
+        "validate_input",
+        "plan",
+        "retrieve",
+        "generate",
+        "critique",
+        "finalize"
+      ],
+      "routing": [
+        {
+          "after_node_index": 0,
+          "from": "validate_input",
+          "to": "plan"
+        },
+        {
+          "after_node_index": 2,
+          "from": "retrieve",
+          "to": "generate"
+        },
+        {
+          "after_node_index": 4,
+          "from": "critique",
+          "to": "finalize"
+        }
+      ],
+      "guardrail_stage": "scope_classifier",
+      "guardrail_decision": "passed",
+      "guardrail_event_kind": "scope_classifier_pass",
+      "guardrail_reason": "The question refers to statistical modeling and machine learning behavior regarding bootstrap fractions and model components."
+    }
+  }
+}

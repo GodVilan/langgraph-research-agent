@@ -178,7 +178,7 @@ Threads resume by id:
 
 | | | Regenerate with |
 |---|---|---|
-| Tests | 846 collected; `make test` runs 839 and deselects 7 marked `integration` or `network` (they need a live Langfuse or Gemini) | `make test` |
+| Tests | 855 collected; `make test` runs 848 and deselects 7 marked `integration` or `network` (they need a live Langfuse or Gemini) | `make test` |
 | First-party Python | 45 files, 6,632 lines under `src/` | `make readme-stats` |
 | Papers | 150 (arXiv cs.LG, all published 2026-05-28) | `make corpus-info` |
 | Chunks | 5,401 at chunk size 512 | `make corpus-info` |
@@ -188,7 +188,7 @@ Threads resume by id:
 | Sparse | Okapi BM25 over lowercased whitespace tokens | — |
 | Committed corpus | `chunks_512.json` 16 MiB, `metadata.json` 268 KiB | `make verify-corpus` |
 
-*Measured 2026-10-11.*
+*Measured 2026-11-28.*
 <!-- STATS:END -->
 
 The source PDFs are not carried in this repo; the chunk file has the text. The corpus

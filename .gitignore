@@ -247,3 +247,7 @@ evals/baselines/
 # Checkpointer databases for eval runs — rebuildable, 9M each, carry no published number.
 evals/runs/threads*.sqlite
 
+# SQLite's WAL sidecars: any connection to a WAL-mode database creates them, even to read.
+*.sqlite-shm
+*.sqlite-wal
+

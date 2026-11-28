@@ -1,7 +1,7 @@
 PY := .venv/bin/python
 PIP := .venv/bin/pip
 
-.PHONY: help install lint fmt type test test-all test-fast test-integration test-necessity graph index index-verify compare-index verify-corpus corpus-info corpus-diversity audit-entities verify-evals select-attributes prune-gold gold-report rubric judge-sample run-set run-report bypass-probe score judge-print judge-estimate judge-agreement metrics-report metrics-compare metrics-versus metrics-spread judge-spend push-scores gate run-v21 integrity readme-stats injection-report injection-live screen-corpus langfuse-up langfuse-down langfuse-reset budget reconcile-cost reconcile-d021 metrics guardrail-variance guardrail-probe generator-determinism gemini-reconcile corpus-licenses trace-units smoke-live verify-deploy serve docker-build docker-run deploy-space space-secrets load-check latency-single load-report check ci-local clean
+.PHONY: help install lint fmt type test test-all test-fast test-integration test-necessity graph index index-verify compare-index verify-corpus corpus-info corpus-diversity audit-entities verify-evals select-attributes prune-gold gold-report rubric judge-sample run-set run-report bypass-probe node-paths score judge-print judge-estimate judge-agreement metrics-report metrics-compare metrics-versus metrics-spread judge-spend push-scores gate run-v21 integrity readme-stats injection-report injection-live screen-corpus langfuse-up langfuse-down langfuse-reset budget reconcile-cost reconcile-d021 metrics guardrail-variance guardrail-probe generator-determinism gemini-reconcile corpus-licenses trace-units smoke-live verify-deploy serve docker-build docker-run deploy-space space-secrets load-check latency-single load-report check ci-local clean
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}'
@@ -111,6 +111,9 @@ run-report:  ## every number the run report states, from evals/runs/v3_<sha8>.js
 
 bypass-probe:  ## retrieval vs generation vs guardrail for refused items (SCORES=path to a score sheet)
 	$(PY) scripts/bypass_probe.py $(if $(SCORES),--from-scores $(SCORES),)
+
+node-paths:  ## node path + routing decisions per item of the pinned run -> docs/traces/pinned_node_paths.json
+	$(PY) scripts/export_node_paths.py
 
 score:  ## score the 25 sampled agent answers by hand under docs/RUBRIC.md (human-first)
 	$(PY) -m evals.score_cli
