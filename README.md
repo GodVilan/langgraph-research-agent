@@ -2,21 +2,23 @@
 
 <!-- HEADER:START -->
 <!-- Rendered by `make readme-stats`: the paper count from data/metadata.json, badges from requirements.lock, infra/Dockerfile, LICENSE and docs/status.json, the caption from docs/img/landing.json (`make landing-shot`). -->
-A grounded question-answering agent over 150 arXiv ML papers, rebuilt on LangGraph, with an evaluation harness, guardrails, tracing and a public API.
+A grounded question-answering agent over 150 arXiv ML papers, rebuilt on LangGraph, with an evaluation harness, guardrails, tracing and an HTTP API.
 
-[![Open in Spaces](https://huggingface.co/datasets/huggingface/badges/resolve/main/open-in-hf-spaces-sm.svg)](https://huggingface.co/spaces/godvillain/Scholium) ![Python 3.13.15](https://img.shields.io/badge/python-3.13.15-3776AB) ![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C) ![FastAPI](https://img.shields.io/badge/FastAPI-009688) ![Langfuse](https://img.shields.io/badge/Langfuse-0A0A0A) ![Docker: pinned by digest](https://img.shields.io/badge/docker-pinned_by_digest-2496ED) [![code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
+![Python 3.13.15](https://img.shields.io/badge/python-3.13.15-3776AB) ![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C) ![FastAPI](https://img.shields.io/badge/FastAPI-009688) ![Langfuse](https://img.shields.io/badge/Langfuse-0A0A0A) ![Docker: pinned by digest](https://img.shields.io/badge/docker-pinned_by_digest-2496ED) [![code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
 
-[![The live landing page answering the README's example question, with the cited source listed](docs/img/landing.png)](https://godvillain-scholium.hf.space/)
+![The landing page answering the README's example question, with the cited source listed](docs/img/landing.png)
 
-*The live page at <https://godvillain-scholium.hf.space/> answering the README's example question, citing `2605.29525` — captured 2026-10-11 03:21 UTC from Space `fbc1458a` with headless Chrome at 1100 px wide (`make landing-shot`). The answer is generated per request, so another draw may word it differently.*
+*The landing page answering the README's example question, citing `2605.29525` — captured 2026-10-11 03:21 UTC from the then-running Space (`fbc1458a`) with headless Chrome at 1100 px wide (`make landing-shot`). The Space has been offline since Nov 2026 (HF PRO cancelled). The answer was generated per request, so another draw may have worded it differently.*
 
 **Worth a look:** [Evaluation](docs/PHASE4.md) · [Where the rebuild is worse](docs/POSTMORTEM.md#4-v21-versus-v3--the-numbers-including-where-v3-is-worse) · [The spend finding](#cost) · [Post-mortem](docs/POSTMORTEM.md)
 <!-- HEADER:END -->
 
 <!-- STATUS:START -->
 <!-- Rendered from docs/status.json by `make readme-stats`. -->
-**v3.0 shipped 2026-09-24; post-mortem accepted.** **Live: <https://godvillain-scholium.hf.space>** [![CI](https://github.com/GodVilan/langgraph-research-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/GodVilan/langgraph-research-agent/actions/workflows/ci.yml?query=branch%3Amain)
+**v3.0 shipped 2026-09-24; post-mortem accepted.** **Offline since Nov 2026 (HF PRO cancelled).** [![CI](https://github.com/GodVilan/langgraph-research-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/GodVilan/langgraph-research-agent/actions/workflows/ci.yml?query=branch%3Amain)
 <!-- STATUS:END -->
+
+Case study: https://srikanthreddynandireddy.me/work/scholium
 
 Working name in the code, packages and metrics: `arxiv-agent`. A rebuild of
 **[arXiv-Agent v2.1](https://github.com/GodVilan/arXiv-Agent)**, a hand-rolled ReAct loop: v3
@@ -178,7 +180,7 @@ Threads resume by id:
 
 | | | Regenerate with |
 |---|---|---|
-| Tests | 855 collected; `make test` runs 848 and deselects 7 marked `integration` or `network` (they need a live Langfuse or Gemini) | `make test` |
+| Tests | 856 collected; `make test` runs 849 and deselects 7 marked `integration` or `network` (they need a live Langfuse or Gemini) | `make test` |
 | First-party Python | 45 files, 6,632 lines under `src/` | `make readme-stats` |
 | Papers | 150 (arXiv cs.LG, all published 2026-05-28) | `make corpus-info` |
 | Chunks | 5,401 at chunk size 512 | `make corpus-info` |
@@ -188,7 +190,7 @@ Threads resume by id:
 | Sparse | Okapi BM25 over lowercased whitespace tokens | — |
 | Committed corpus | `chunks_512.json` 16 MiB, `metadata.json` 268 KiB | `make verify-corpus` |
 
-*Measured 2026-11-28.*
+*Measured 2026-12-02.*
 <!-- STATS:END -->
 
 The source PDFs are not carried in this repo; the chunk file has the text. The corpus
@@ -199,21 +201,23 @@ v2.1 lacked when its corpus was swapped (see [AUDIT §5](docs/AUDIT.md)).
 
 ## Serving
 
-**Live: <https://godvillain-scholium.hf.space>** — Hugging Face Spaces, CPU Basic, one
-container, hosted under PRO because Docker Spaces now need a paid plan
-([D-038](docs/DECISIONS.md)). The Space sleeps when idle; the first request after a sleep waits
-for the container and the 1.3 GB embedding model.
+**Offline since Nov 2026 (HF PRO cancelled).** It ran from 2026-09-24 at
+`https://godvillain-scholium.hf.space` — Hugging Face Spaces, CPU Basic, one container, hosted
+under PRO because Docker Spaces need a paid plan ([D-038](docs/DECISIONS.md)). While it ran, the
+Space slept when idle; the first request after a sleep waited for the container and the 1.3 GB
+embedding model. Everything below describes that deployment as it was.
 
 How the deployment was verified: `make smoke-live` against every deploy, `make verify-deploy`
 mapping each `deploy-*` tag to the Space commit it serves ([D-055](docs/DECISIONS.md)), a load
 check from one client machine ([D-052](docs/DECISIONS.md)), and a pinned run of the load-checked
 build — git `d6b0369`, Space `caefad03` — that passes the regression gate
-([D-049](docs/DECISIONS.md)). Later commits, including the one deployed now, run the same
+([D-049](docs/DECISIONS.md)). Later commits, including the last one deployed, run the same
 package set ([D-064](docs/DECISIONS.md)) and have not been re-gated. Phase 5 is closed and the
 post-mortem accepted ([docs/POSTMORTEM.md](docs/POSTMORTEM.md)).
 
-The example below is the one `make smoke-live` runs,
-extracted from this file, against the deployed Space:
+The example below is the one `make smoke-live` ran, extracted from this file, against the
+deployed Space. The Space is offline since Nov 2026 (HF PRO cancelled), so the URL in it no
+longer answers; the command is kept verbatim because `make smoke-live` extracts it:
 
 <!-- CURL:START -->
 ```bash
@@ -221,7 +225,7 @@ curl -s -X POST https://godvillain-scholium.hf.space/query -H 'Content-Type: app
 ```
 <!-- CURL:END -->
 
-The same question is on the page at the live URL, which asks it from a browser. `make
+The same question was on the Space's landing page, which asked it from a browser. `make
 smoke-live URL=…` runs that exact command, extracted from this file, and asserts the
 answer cites a returned source — so this example cannot drift from what is tested. The same
 image runs locally with `make docker-build` and `make docker-run` (:7860, volume-backed ledger).
@@ -513,7 +517,7 @@ does not run the agent on the pushed code.** A change that alters answers or ret
 unchanged until someone reruns `make run-set`, judges it, and gates the new artifact. Why the
 spec's fast-subset live eval is not in CI: [D-050](docs/DECISIONS.md).
 
-**The badge beside the live URL** shows the latest run on `main` across all four jobs. It is
+**The CI badge in the status line** shows the latest run on `main` across all four jobs. It is
 there because CI was red from run #9 until the [D-056](docs/DECISIONS.md) fix and nobody looked;
 it reports, and — as below — requires nothing.
 
@@ -587,7 +591,7 @@ Stated plainly, because a reader should not have to infer it:
 | Metrics, baseline, CI regression gate | 4 | **Built** — metrics over all 69 with a three-draw spread; a regression gate over **committed run artifacts** (not the pushed code — [D-050](docs/DECISIONS.md)), demonstrated failing on an injected regression **locally** — it never executed in CI until the [D-056](docs/DECISIONS.md) fix ([PHASE4.md](docs/PHASE4.md)). |
 | v2.1-vs-v3 comparison | 4 | **Run.** Same frozen 69 items, same corpus, same generator, v2.1 pinned at `8d3e67f`, retriever frozen identical. **Retrieval: no gain for v3** — Recall@5 0.267 (v3, three runs, spread 0.000) vs 0.233 (v2.1), and v2.1 is *ahead* on MRR (0.196 vs 0.175) and finds the gold paper somewhere in what it retrieves more often (28 vs 21–22 of 43) — but over a median of 18 chunks against v3's 5; in its first 5 it is 22 of 43 (`make metrics-versus`) — with the same 30 of 43 items missed by both; the number belongs to the eval set's paraphrasing, not to either system. **Outcomes: v3 ahead outside v3's spread; v2.1's is unmeasured (one draw)** — 15 correct of 46 answerable vs 6, and 5 wrong vs 11 (7 of v2.1's 11 answered from the wrong paper). v3's justification is orchestration, checkpointing and observability — **not retrieval quality**. Detail and the places v3 is worse: [EVALS.md](docs/EVALS.md). |
 | FastAPI service, Docker | 5 | **Built and run locally** ([SERVING.md](docs/SERVING.md)). |
-| Deployment | 5 | **Live** at <https://godvillain-scholium.hf.space>, verified by `make smoke-live` and on-host checks ([D-047](docs/DECISIONS.md)); the deployed commit is mapped file by file to git (`make verify-deploy`) and a pinned run of it passes the regression gate ([D-049](docs/DECISIONS.md)). |
+| Deployment | 5 | **Offline since Nov 2026 (HF PRO cancelled).** It ran at `https://godvillain-scholium.hf.space`, verified by `make smoke-live` and on-host checks ([D-047](docs/DECISIONS.md)); the deployed commit is mapped file by file to git (`make verify-deploy`) and a pinned run of it passes the regression gate ([D-049](docs/DECISIONS.md)). |
 | Load figures | 5 | **Published** — one load check against the deployed instance, one client machine, in [Serving](#serving). Two earlier attempts are not results: the first found a reservation leak (fixed) and was itself a runaway ([D-048](docs/DECISIONS.md)); the second measured a sleeping laptop ([D-052](docs/DECISIONS.md)). |
 
 Deferred design choices and their reasons are in [BACKLOG.md](docs/BACKLOG.md).

@@ -227,12 +227,13 @@ class TestGeneratedStatusAndSpend:
         assert match is not None, f"missing {name} markers"
         return match.group(0)
 
-    def test_the_ci_badge_sits_beside_the_live_url_and_points_at_this_workflow(self) -> None:
+    def test_the_ci_badge_sits_in_the_status_line_and_points_at_this_workflow(self) -> None:
         import json
 
         status = json.loads((REPO / "docs" / "status.json").read_text(encoding="utf-8"))
         block = self._block(readme(), "STATUS")
-        line = next(ln for ln in block.splitlines() if "**Live:" in ln)
+        marker = "**Live:" if status["live_url"] else "**Offline since"
+        line = next(ln for ln in block.splitlines() if marker in ln)
         workflow = f"https://github.com/{status['repo']}/actions/workflows/ci.yml"
         assert f"({workflow}/badge.svg?branch=main)" in line
 
@@ -295,6 +296,29 @@ class TestGeneratedStatusAndSpend:
             assert status["live_url"].rstrip("/") in curl.group(0), (
                 "the README's curl must target the live URL once there is one"
             )
+
+    def test_no_live_claim_survives_while_the_space_is_offline(self) -> None:
+        """HF PRO was cancelled in Nov 2026. While docs/status.json says `offline`, nothing in
+        the README may call the Space live or link to it — its URL may appear only as code
+        (history) and inside the verbatim curl `make smoke-live` extracts."""
+        import json
+
+        status = json.loads((REPO / "docs" / "status.json").read_text(encoding="utf-8"))
+        if not status.get("offline"):
+            return
+        assert not status["live_url"], "offline and live_url are both set"
+        text = re.sub(r"<!-- CURL:START -->.*?<!-- CURL:END -->", "", readme(), flags=re.DOTALL)
+        host = status["last_live_url"].removeprefix("https://").rstrip("/")
+        assert not re.search(rf"<https://{re.escape(host)}|\]\(https://{re.escape(host)}", text)
+        assert f"huggingface.co/spaces/{status['space']}" not in text
+        assert "**Live" not in text and "live landing page" not in text and "live page" not in text
+        phrase = status["offline"]
+        for where, chunk in (
+            ("status", self._block(readme(), "STATUS")),
+            ("header", self._block(readme(), "HEADER")),
+            ("serving", readme().split("\n## Serving\n", 1)[1].split("\n## ", 1)[0]),
+        ):
+            assert phrase.lower() in chunk.lower(), f"{where} lost {phrase!r}"
 
 
 class TestGeneratedBlocksAreUnique:
@@ -573,7 +597,11 @@ class TestTheHeader:
         images = re.findall(r"!\[[^\]]*\]\(([^)\s]+)\)", header_block())
         badges = [u for u in images if not u.startswith("docs/img/")]
         assert badges, "the header has no badge row"
-        assert f"](https://huggingface.co/spaces/{status['space']})" in header_block()
+        space_link = f"](https://huggingface.co/spaces/{status['space']})"
+        if status.get("offline"):
+            assert space_link not in header_block(), "an offline Space keeps no Space badge"
+        else:
+            assert space_link in header_block()
         for url in badges:
             if url == self.HF_BADGE:
                 continue

@@ -1,9 +1,11 @@
 {
-  "_comment": "The one hand-edited source for the project status. `make readme-stats` renders README's STATUS block from it; tests/test_docs.py fails if the README disagrees. Edit here, never in the README. Keep `state` to one line; the detail lives in README's Serving section and in DECISIONS.",
+  "_comment": "The one hand-edited source for the project status. `make readme-stats` renders README's STATUS block from it; tests/test_docs.py fails if the README disagrees. Edit here, never in the README. Keep `state` to one line; the detail lives in README's Serving section and in DECISIONS. `live_url` is null while the Space is down; `offline` is the one phrase every rendered offline claim uses, and `last_live_url` is where it ran (history, not a link).",
   "phase": 5,
   "of": 5,
   "state": "v3.0 shipped 2026-09-24; post-mortem accepted",
-  "live_url": "https://godvillain-scholium.hf.space",
+  "live_url": null,
+  "offline": "offline since Nov 2026 (HF PRO cancelled)",
+  "last_live_url": "https://godvillain-scholium.hf.space",
   "closed_phases": [
     0,
     1,

@@ -398,7 +398,8 @@ def render_gemini() -> str:
 # static stack badges whose only number is the Python release read from the lock, the licence
 # read from LICENSE, and the base-image pin read from the Dockerfile. No metric, and no status
 # that is not live — the CI badge, which GitHub renders from the latest run, sits in the status
-# line directly below rather than twice.
+# line directly below rather than twice. While docs/status.json marks the Space `offline`, the
+# Space badge is dropped: "Open in Spaces" would invite a click on something that does not run.
 HF_BADGE = (
     "https://huggingface.co/datasets/huggingface/badges/resolve/main/open-in-hf-spaces-sm.svg"
 )
@@ -436,9 +437,13 @@ def badges() -> list[str]:
     licence = (REPO / "LICENSE").read_text(encoding="utf-8").splitlines()[0].strip()
     if licence != "MIT License":
         raise SystemExit(f"LICENSE says {licence!r}; the badge says MIT")
-    space = status["space"]
+    space = (
+        []
+        if status.get("offline")
+        else [f"[![Open in Spaces]({HF_BADGE})](https://huggingface.co/spaces/{status['space']})"]
+    )
     return [
-        f"[![Open in Spaces]({HF_BADGE})](https://huggingface.co/spaces/{space})",
+        *space,
         f"![Python {python}]({shields('python', python, '3776AB')})",
         f"![LangGraph]({shields('LangGraph', '', '1C3C3C')})",
         f"![FastAPI]({shields('FastAPI', '', '009688')})",
@@ -448,7 +453,22 @@ def badges() -> list[str]:
     ]
 
 
+def offline_phrase() -> str | None:
+    """docs/status.json's `offline` phrase, or None while the Space runs. One source for every
+    rendered offline claim, so the header, the status line and the tests cannot disagree."""
+    status = json.loads(STATUS_JSON.read_text(encoding="utf-8"))
+    phrase = status.get("offline")
+    if phrase and status.get("live_url"):
+        raise SystemExit("docs/status.json: `offline` and `live_url` are both set; pick one")
+    return str(phrase) if phrase else None
+
+
+def sentence(phrase: str) -> str:
+    return phrase[:1].upper() + phrase[1:]
+
+
 def render_header() -> str:
+    offline = offline_phrase()
     papers = len(json.loads((REPO / "data" / "metadata.json").read_text(encoding="utf-8")))
     shot = json.loads(LANDING_JSON.read_text(encoding="utf-8"))
     if not LANDING_PNG.exists() or not shot.get("cited_papers"):
@@ -458,21 +478,39 @@ def render_header() -> str:
     when = str(shot["captured_utc"])[:16].replace("T", " ")
     width = shot["viewport_css_px"][0]
     links = " · ".join(f"[{name}]({target})" for name, target in WORTH_A_LOOK)
+    cited = ", ".join(f"`{p}`" for p in shot["cited_papers"])
+    png = LANDING_PNG.relative_to(REPO).as_posix()
+    if offline:
+        # The screenshot stays as a record of the page; no link, because nothing answers there.
+        api = "an HTTP API"
+        shot_md = (
+            f"![The landing page answering the README's example question, with the cited "
+            f"source listed]({png})\n\n"
+            f"*The landing page answering the README's example question, citing {cited} — "
+            f"captured {when} UTC from the then-running Space (`{shot['space_commit']}`) with "
+            f"headless Chrome at {width} px wide (`make landing-shot`). The Space has been "
+            f"{offline}. The answer was generated per request, so another draw may have worded "
+            f"it differently.*"
+        )
+    else:
+        api = "a public API"
+        shot_md = (
+            f"[![The live landing page answering the README's example question, with the "
+            f"cited source listed]({png})]({shot['url']})\n\n"
+            f"*The live page at <{shot['url']}> answering the README's example question, citing "
+            f"{cited} — captured {when} UTC from Space `{shot['space_commit']}` with headless "
+            f"Chrome at {width} px wide (`make landing-shot`). The answer is generated per "
+            f"request, so another draw may word it differently.*"
+        )
     start, end = BLOCKS["HEADER"]
     return (
         f"{start}\n<!-- Rendered by `make readme-stats`: the paper count from data/metadata.json, "
         f"badges from requirements.lock, infra/Dockerfile, LICENSE and docs/status.json, the "
         f"caption from docs/img/landing.json (`make landing-shot`). -->\n"
         f"A grounded question-answering agent over {papers} arXiv ML papers, rebuilt on "
-        f"LangGraph, with an evaluation harness, guardrails, tracing and a public API.\n\n"
+        f"LangGraph, with an evaluation harness, guardrails, tracing and {api}.\n\n"
         + " ".join(badges())
-        + f"\n\n[![The live landing page answering the README's example question, with the "
-        f"cited source listed]({LANDING_PNG.relative_to(REPO).as_posix()})]({shot['url']})\n\n"
-        f"*The live page at <{shot['url']}> answering the README's example question, citing "
-        f"{', '.join(f'`{p}`' for p in shot['cited_papers'])} — captured {when} UTC from Space "
-        f"`{shot['space_commit']}` with headless Chrome at {width} px wide (`make "
-        f"landing-shot`). The answer is generated per request, so another draw may word it "
-        f"differently.*\n\n"
+        + f"\n\n{shot_md}\n\n"
         f"**Worth a look:** {links}\n"
         f"{end}"
     )
@@ -481,7 +519,11 @@ def render_header() -> str:
 def render_status() -> str:
     status = json.loads(STATUS_JSON.read_text(encoding="utf-8"))
     url = status.get("live_url")
-    live = f"**Live: <{url}>**" if url else "**No live endpoint yet.**"
+    offline = offline_phrase()
+    if offline:
+        live = f"**{sentence(offline)}.**"
+    else:
+        live = f"**Live: <{url}>**" if url else "**No live endpoint yet.**"
     repo = status.get("repo")
     if repo:
         # The latest run on `main`, all four jobs. It reports; nothing requires it (D-023), and
